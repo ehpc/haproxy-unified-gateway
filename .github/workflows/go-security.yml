@@ -1,0 +1,17 @@
+name: Go dependency validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test ./k8s/...
+      - run: go build ./...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest -scan=module
