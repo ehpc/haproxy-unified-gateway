@@ -548,11 +548,11 @@ jobs:
           version: 3.x
           repo-token: ${{ secrets.GITHUB_TOKEN }}
       - name: prepare taskfile
-        run: "sed -i 's/internal: true/internal: false/g' taskfile/generate.yml"
+        run: "sed -i '/^  format:/,/^  licenses:/ s/internal: true/internal: false/' taskfile.yml"
       - name: tidy
         run: task format
       - name: reset taskfile
-        run: "sed -i 's/internal: false/internal: true/g' taskfile/generate.yml"
+        run: "sed -i '/^  format:/,/^  licenses:/ s/internal: false/internal: true/' taskfile.yml"
       - name: changes
         run: test -z "$(git diff 2> /dev/null)" || exit "Go code not formatted, issue \`make gofumpt\` and commit the result"
   lint:
@@ -610,4 +610,4 @@ jobs:
           go mod tidy
       - name: Build
         run: |
-          go build -v .
+          go build -v ./...
