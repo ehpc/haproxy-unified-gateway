@@ -1,4 +1,5 @@
-FROM golang:1.25-alpine AS builder
+FROM golang:1.26.11-alpine AS builder
+ENV GOTOOLCHAIN=local
 
 COPY *.go /src/
 COPY go.mod /src/go.mod

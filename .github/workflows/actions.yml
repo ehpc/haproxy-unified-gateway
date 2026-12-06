@@ -1,13 +1,434 @@
 name: CI
 on: [push, pull_request]
+env:
+  GATEWAY_FILES: |
+    /.allowed_license_types
+    /.aspell.yml
+    /.check-commit.yml
+    /.github/stale.yml
+    /.github/workflows/.goreleaser.yml
+    /.github/workflows/actions.yml
+    /.github/workflows/docker_auto_release.yml
+    /.github/workflows/docker_description.yml
+    /.github/workflows/docker_manual_release.yml
+    /.github/workflows/docker_nightly.yml
+    /.github/workflows/go-security.yml
+    /.gitignore
+    /.gitlab-ci.yml
+    /.gitlab/bots.yml
+    /.gitlab/diff.yml
+    /.gitlab/lint.yml
+    /.gitlab/security.yml
+    /.gitlab/unit-tests.yml
+    /.goreleaser.yml
+    /LICENSE
+    /README.md
+    /api/definition/gate.v3.haproxy.org_backends.yaml
+    /api/definition/gate.v3.haproxy.org_hugconfs.yaml
+    /api/definition/gate.v3.haproxy.org_huggates.yaml
+    /api/gate/v3/backend.go
+    /api/gate/v3/gate.go
+    /api/gate/v3/groupversion_info.go
+    /api/gate/v3/hug-conf.go
+    /api/gate/v3/register.go
+    /api/gate/v3/zz_generated.deepcopy.go
+    /assets/images/haproxy-weblogo-210x49.png
+    /assets/license-header.txt
+    /build/Dockerfile
+    /build/Dockerfile.dev
+    /ci/http-echo/Dockerfile
+    /ci/http-echo/README.md
+    /ci/http-echo/generate-cert.sh
+    /ci/http-echo/go.mod
+    /ci/http-echo/handlers.go
+    /ci/http-echo/main.go
+    /ci/k0s/k0s.yaml
+    /ci/k0s/start-k0s.sh
+    /ci/k0s/stop-k0s.sh
+    /ci/kind/kind-config.yaml
+    /cmd/controller/main.go
+    /cmd/doc-options/main.go
+    /cmd/doc-options/types.go
+    /cmd/gitlab-mr-pipelines/ascii.txt
+    /cmd/gitlab-mr-pipelines/main.go
+    /cmd/start/start.go
+    /documentation/controller-options.md
+    /documentation/controller-options.yaml
+    /documentation/doc.yaml
+    /documentation/supported-versions.md
+    /example/README.md
+    /example/deploy/echo/README.md
+    /example/deploy/echo/echo.yaml
+    /example/deploy/gateway-api/README.md
+    /example/deploy/hug-dev/controller.yaml
+    /example/deploy/hug/README.md
+    /example/deploy/hug/controller.yaml
+    /example/deploy/hug/hugconf.yaml
+    /example/deploy/hug/namespace.yaml
+    /example/deploy/hug/rbac.yaml
+    /example/http-route/backend-crd-extended/README.md
+    /example/http-route/backend-crd-extended/backend-cr-1.yaml
+    /example/http-route/backend-crd-extended/backend-cr-2.yaml
+    /example/http-route/backend-crd-extended/echo-1.yaml
+    /example/http-route/backend-crd-extended/gateway.yaml
+    /example/http-route/backend-crd-extended/gatewayclass.yaml
+    /example/http-route/backend-crd-extended/route-backend-crd-extended.yaml
+    /example/http-route/backend-crd/README.md
+    /example/http-route/backend-crd/backend-cr-1.yaml
+    /example/http-route/backend-crd/echo-1.yaml
+    /example/http-route/backend-crd/gateway.yaml
+    /example/http-route/backend-crd/gatewayclass.yaml
+    /example/http-route/backend-crd/route-backend-crd.yaml
+    /example/http-route/blue-green/README.md
+    /example/http-route/blue-green/echo-blue.yaml
+    /example/http-route/blue-green/echo-green.yaml
+    /example/http-route/blue-green/gateway.yaml
+    /example/http-route/blue-green/gatewayclass.yaml
+    /example/http-route/blue-green/route.yaml
+    /example/http-route/blue-green/test.sh
+    /example/http-route/hello-world-https-offload/README.md
+    /example/http-route/hello-world-https-offload/echo-https.yaml
+    /example/http-route/hello-world-https-offload/gateway.yaml
+    /example/http-route/hello-world-https-offload/gatewayclass.yaml
+    /example/http-route/hello-world-https-offload/route-https.yaml
+    /example/http-route/hello-world/README.md
+    /example/http-route/hello-world/echo-exact.yaml
+    /example/http-route/hello-world/echo-prefix.yaml
+    /example/http-route/hello-world/gateway.yaml
+    /example/http-route/hello-world/gatewayclass.yaml
+    /example/http-route/hello-world/route-exact.yaml
+    /example/http-route/hello-world/route-prefix.yaml
+    /fs/start.sh
+    /fs/usr/local/hug/defaults.go
+    /fs/usr/local/hug/haproxy.cfg
+    /fs/usr/local/hug/route.lua
+    /fs/var/lib/pebble/default/layers/001-hug.yaml
+    /fs/var/lib/pebble/default/run-haproxy
+    /fs/var/lib/pebble/default/run-hug
+    /go.mod
+    /go.sum
+    /hug/configuration/configuration.go
+    /hug/configuration/defaults.go
+    /hug/haproxy/api/acls.go
+    /hug/haproxy/api/backend.go
+    /hug/haproxy/api/backend_switching_rules.go
+    /hug/haproxy/api/bind.go
+    /hug/haproxy/api/client.go
+    /hug/haproxy/api/frontend.go
+    /hug/haproxy/api/http-requests.go
+    /hug/haproxy/api/server.go
+    /hug/haproxy/main.go
+    /hug/haproxy/params/params.go
+    /hug/haproxy/process/direct-control.go
+    /hug/haproxy/process/interface.go
+    /hug/haproxy/process/pebble.go
+    /hug/haproxy/process/s6-overlay.go
+    /hug/protection/block_secrets.c
+    /hug/protection/haproxy_wrapper.c
+    /hug/reload/reload-mgr.go
+    /hug/startup/startup.go
+    /hug/version/name.txt
+    /hug/version/runtime.go
+    /hug/version/version.go
+    /k8s/gate/conditions/conditions.go
+    /k8s/gate/conditions/conditions_test.go
+    /k8s/gate/conditions/gateway.go
+    /k8s/gate/conditions/gateway_listener.go
+    /k8s/gate/conditions/gatewayclass.go
+    /k8s/gate/conditions/generic/conditions.go
+    /k8s/gate/conditions/generic/conditions_test.go
+    /k8s/gate/conditions/generic/interface.go
+    /k8s/gate/conditions/routes/conditions-route.go
+    /k8s/gate/conditions/routes/http-route.go
+    /k8s/gate/conditions/routes/interface.go
+    /k8s/gate/config/checker.go
+    /k8s/gate/config/config-k8s.go
+    /k8s/gate/config/config.go
+    /k8s/gate/config/defaults.go
+    /k8s/gate/config/iowriter.go
+    /k8s/gate/constants/constants.go
+    /k8s/gate/controller.go
+    /k8s/gate/doc.go
+    /k8s/gate/events/event.go
+    /k8s/gate/fileutils/filepath.go
+    /k8s/gate/fileutils/fileutils.go
+    /k8s/gate/getter.go
+    /k8s/gate/handler/batch.go
+    /k8s/gate/handler/monitor.go
+    /k8s/gate/handler/tree.go
+    /k8s/gate/haproxy/backends.go
+    /k8s/gate/haproxy/certificate/certificate.go
+    /k8s/gate/haproxy/certificate/crt-list.go
+    /k8s/gate/haproxy/certificates.go
+    /k8s/gate/haproxy/configuration.go
+    /k8s/gate/haproxy/diffs/diffs.go
+    /k8s/gate/haproxy/domains.go
+    /k8s/gate/haproxy/frontends.go
+    /k8s/gate/haproxy/haproxyconf_mgr.go
+    /k8s/gate/haproxy/haproxyconf_params.go
+    /k8s/gate/haproxy/metadata/backend.go
+    /k8s/gate/haproxy/metadata/frontend.go
+    /k8s/gate/haproxy/metadata/metadata.go
+    /k8s/gate/haproxy/result.go
+    /k8s/gate/haproxy/routes-maps.go
+    /k8s/gate/haproxy/routes.go
+    /k8s/gate/haproxy/runtime.go
+    /k8s/gate/haproxy/servers.go
+    /k8s/gate/haproxy/storage/cert.go
+    /k8s/gate/haproxy/storage/crt-list.go
+    /k8s/gate/haproxy/storage/maps.go
+    /k8s/gate/haproxy/storage/maps/maps.go
+    /k8s/gate/haproxy/storage/storage.go
+    /k8s/gate/haproxy/structured/structured.go
+    /k8s/gate/haproxy/templates/templates.go
+    /k8s/gate/index/endpointslice.go
+    /k8s/gate/index/index.go
+    /k8s/gate/logging/gatelog.go
+    /k8s/gate/logging/logging.go
+    /k8s/gate/logging/logkeys.go
+    /k8s/gate/manager.go
+    /k8s/gate/object-types/object_types.go
+    /k8s/gate/options/backend-name-template.go
+    /k8s/gate/options/cache-resync-period.go
+    /k8s/gate/options/controller-conf-crd.go
+    /k8s/gate/options/controller-name.go
+    /k8s/gate/options/defaults-section-name.go
+    /k8s/gate/options/disable-ipv4.go
+    /k8s/gate/options/disable-ipv6.go
+    /k8s/gate/options/frontend-name-template.go
+    /k8s/gate/options/haproxy-conf-channel.go
+    /k8s/gate/options/haproxy-dirs.go
+    /k8s/gate/options/initial-cfg.go
+    /k8s/gate/options/ipv4-bind-address.go
+    /k8s/gate/options/ipv6-bind-address.go
+    /k8s/gate/options/kubeconfig.go
+    /k8s/gate/options/leader-election.go
+    /k8s/gate/options/link-id.go
+    /k8s/gate/options/logging.go
+    /k8s/gate/options/logging_test.go
+    /k8s/gate/options/metrics.go
+    /k8s/gate/options/namespaces.go
+    /k8s/gate/options/runtime-update.go
+    /k8s/gate/options/server-name-template.go
+    /k8s/gate/options/startup-sync-period.go
+    /k8s/gate/options/store-certificates-on-disk.go
+    /k8s/gate/options/store-maps-on-disk.go
+    /k8s/gate/options/sync-period.go
+    /k8s/gate/predicate/annotation.go
+    /k8s/gate/predicate/controller-conf.go
+    /k8s/gate/predicate/gateway.go
+    /k8s/gate/predicate/gatewayclass.go
+    /k8s/gate/predicate/namespace.go
+    /k8s/gate/reconciler.go
+    /k8s/gate/references/references.go
+    /k8s/gate/references/references_test.go
+    /k8s/gate/register.go
+    /k8s/gate/status/gatewayclass.go
+    /k8s/gate/status/gateways.go
+    /k8s/gate/status/httproute.go
+    /k8s/gate/status/status.go
+    /k8s/gate/status/status_patcher.go
+    /k8s/gate/store/cluster-store.go
+    /k8s/gate/store/cluster-updates.go
+    /k8s/gate/store/object-store.go
+    /k8s/gate/store/object-store_test.go
+    /k8s/gate/tree/HTTPRoute-builder.go
+    /k8s/gate/tree/HTTPRoute.go
+    /k8s/gate/tree/HTTPRoute_test.go
+    /k8s/gate/tree/attached_routes.go
+    /k8s/gate/tree/certificate_builder.go
+    /k8s/gate/tree/controller_store.go
+    /k8s/gate/tree/gate.go
+    /k8s/gate/tree/gateway.go
+    /k8s/gate/tree/gateway_builder.go
+    /k8s/gate/tree/gateway_listener.go
+    /k8s/gate/tree/gateway_listener_test.go
+    /k8s/gate/tree/gatewayclass.go
+    /k8s/gate/tree/gatewayclass_builder.go
+    /k8s/gate/tree/hug_conf.go
+    /k8s/gate/tree/installed_versions.go
+    /k8s/gate/tree/installed_versions_test.go
+    /k8s/gate/tree/maps.go
+    /k8s/gate/tree/namespace.go
+    /k8s/gate/tree/references_manager.go
+    /k8s/gate/tree/route-rule.go
+    /k8s/gate/tree/secret.go
+    /k8s/gate/tree/secret_builder.go
+    /k8s/gate/tree/service.go
+    /k8s/gate/tree/service_builder.go
+    /k8s/gate/tree/tree.go
+    /k8s/gate/utils/errors.go
+    /k8s/gate/utils/keymap.go
+    /k8s/gate/utils/utils.go
+    /k8s/gate/utils/utils_test.go
+    /makefile
+    /revive.toml
+    /taskfile.yml
+    /taskfile/.tools.yml
+    /taskfile/.vars.yml
+    /taskfile/controller-gen.yml
+    /taskfile/envtest.yml
+    /taskfile/generate.yml
+    /taskfile/git.yml
+    /taskfile/go-tools.yml
+    /taskfile/k0s.yml
+    /taskfile/kind.yml
+    /taskfile/kubectl.yml
+    /test/integration/README.md
+    /test/integration/api/gatewayapicrd-00.yaml
+    /test/integration/api/gatewayapicrd-01.yaml
+    /test/integration/api/gatewayapicrd-02.yaml
+    /test/integration/api/gatewayapicrd-03.yaml
+    /test/integration/api/gatewayapicrd-04.yaml
+    /test/integration/api/gatewayapicrd-05.yaml
+    /test/integration/base/base.go
+    /test/integration/base/conditions.go
+    /test/integration/base/hugconfig.go
+    /test/integration/base/inttest.go
+    /test/integration/gateway-tls/gateway_tls_basic_test.go
+    /test/integration/gateway-tls/gateway_tls_multiple_test.go
+    /test/integration/gateway-tls/manifests/tls/dynamicSecret/expectations/conditions.yaml
+    /test/integration/gateway-tls/manifests/tls/dynamicSecret/expectations/listener_statuses_ko_2.yaml
+    /test/integration/gateway-tls/manifests/tls/dynamicSecret/expectations/listener_statuses_ok_1.yaml
+    /test/integration/gateway-tls/manifests/tls/dynamicSecret/expectations/listener_statuses_ok_3.yaml
+    /test/integration/gateway-tls/manifests/tls/gateway.yaml
+    /test/integration/gateway-tls/manifests/tls/gatewayclass.yaml
+    /test/integration/gateway-tls/manifests/tls/missingSecret/expectations/conditions.yaml
+    /test/integration/gateway-tls/manifests/tls/missingSecret/expectations/listener_statuses.yaml
+    /test/integration/gateway-tls/manifests/tls/okSecret/expectations/conditions.yaml
+    /test/integration/gateway-tls/manifests/tls/okSecret/expectations/listener_statuses.yaml
+    /test/integration/gateway-tls/manifests/tls_multiple/gateway.yaml
+    /test/integration/gateway-tls/manifests/tls_multiple/gatewayclass.yaml
+    /test/integration/gateway-tls/manifests/tls_multiple/namespace.yaml
+    /test/integration/gateway-tls/manifests/tls_multiple/okmultiple/expectations/conditions.yaml
+    /test/integration/gateway-tls/manifests/tls_multiple/okmultiple/expectations/frontends/link1_e2e-tests-gateway-tls_gateway_http.yaml
+    /test/integration/gateway-tls/manifests/tls_multiple/okmultiple/expectations/frontends/link1_e2e-tests-gateway-tls_gateway_https.yaml
+    /test/integration/gateway-tls/manifests/tls_multiple/okmultiple/expectations/listener_statuses.yaml
+    /test/integration/gateway-tls/suite_test.go
+    /test/integration/gateway/gateway_test.go
+    /test/integration/gateway/manifests/conflict/0_valid/expectations/conditions-gateway.yaml
+    /test/integration/gateway/manifests/conflict/0_valid/expectations/listener_statuses-gateway.yaml
+    /test/integration/gateway/manifests/conflict/0_valid/expectations/listener_statuses-gateway2.yaml
+    /test/integration/gateway/manifests/conflict/0_valid/gateway.yaml
+    /test/integration/gateway/manifests/conflict/0_valid/gateway2.yaml
+    /test/integration/gateway/manifests/conflict/0_valid/gatewayclass.yaml
+    /test/integration/gateway/manifests/conflict/at_least_1_valid/expectations/conditions-gateway.yaml
+    /test/integration/gateway/manifests/conflict/at_least_1_valid/expectations/frontends/link1_e2e-tests-gateway_gateway2_http-9090.yaml
+    /test/integration/gateway/manifests/conflict/at_least_1_valid/expectations/frontends/link1_e2e-tests-gateway_gateway_http-8081.yaml
+    /test/integration/gateway/manifests/conflict/at_least_1_valid/expectations/listener_statuses-gateway.yaml
+    /test/integration/gateway/manifests/conflict/at_least_1_valid/expectations/listener_statuses-gateway2.yaml
+    /test/integration/gateway/manifests/conflict/at_least_1_valid/gateway.yaml
+    /test/integration/gateway/manifests/conflict/at_least_1_valid/gateway2.yaml
+    /test/integration/gateway/manifests/conflict/at_least_1_valid/gatewayclass.yaml
+    /test/integration/gateway/manifests/invalidRef/expectations/conditions.yaml
+    /test/integration/gateway/manifests/invalidRef/expectations/listener_statuses.yaml
+    /test/integration/gateway/manifests/invalidRef/gateway.yaml
+    /test/integration/gateway/manifests/invalidRef/gatewayclass.yaml
+    /test/integration/gateway/manifests/invalidRef/haproxygate.yaml
+    /test/integration/gateway/manifests/validRef/expectations/conditions.yaml
+    /test/integration/gateway/manifests/validRef/expectations/listener_statuses.yaml
+    /test/integration/gateway/manifests/validRef/gateway.yaml
+    /test/integration/gateway/manifests/validRef/gatewayclass.yaml
+    /test/integration/gateway/manifests/validRef/haproxygate.yaml
+    /test/integration/gateway/manifests/validRef/haproxygate2.yaml
+    /test/integration/gateway/suite_test.go
+    /test/integration/gatewayclass/gatewayclass_test.go
+    /test/integration/gatewayclass/manifests/dynamic-gate/expectations/conditions-ko.yaml
+    /test/integration/gatewayclass/manifests/dynamic-gate/expectations/conditions-ok.yaml
+    /test/integration/gatewayclass/manifests/dynamic-gate/gatewayclass.yaml
+    /test/integration/gatewayclass/manifests/dynamic-gate/haproxygate.yaml
+    /test/integration/gatewayclass/manifests/dynamic-installedversions/expectations/conditions-ko.yaml
+    /test/integration/gatewayclass/manifests/dynamic-installedversions/expectations/conditions-ok.yaml
+    /test/integration/gatewayclass/manifests/dynamic-installedversions/gatewayclass.yaml
+    /test/integration/gatewayclass/manifests/ignored/expectations/conditions.yaml
+    /test/integration/gatewayclass/manifests/ignored/expectations/conditions2.yaml
+    /test/integration/gatewayclass/manifests/ignored/gatewayclass.yaml
+    /test/integration/gatewayclass/manifests/invalidRef/expectations/conditions.yaml
+    /test/integration/gatewayclass/manifests/invalidRef/gatewayclass.yaml
+    /test/integration/gatewayclass/manifests/nsMissing/expectations/conditions.yaml
+    /test/integration/gatewayclass/manifests/nsMissing/gatewayclass.yaml
+    /test/integration/gatewayclass/manifests/validRef/expectations/conditions.yaml
+    /test/integration/gatewayclass/manifests/validRef/gatewayclass.yaml
+    /test/integration/gatewayclass/manifests/validRef/haproxygate.yaml
+    /test/integration/gatewayclass/suite_test.go
+    /test/integration/httproute/httproute_backends_test.go
+    /test/integration/httproute/httproute_basic_test.go
+    /test/integration/httproute/manifests/attachedroutes/expectations/conditions-2.yaml
+    /test/integration/httproute/manifests/attachedroutes/expectations/conditions.yaml
+    /test/integration/httproute/manifests/attachedroutes/gateway.yaml
+    /test/integration/httproute/manifests/attachedroutes/gatewayclass.yaml
+    /test/integration/httproute/manifests/attachedroutes/http-echo.yaml
+    /test/integration/httproute/manifests/attachedroutes/route-2.yaml
+    /test/integration/httproute/manifests/attachedroutes/route.yaml
+    /test/integration/httproute/manifests/backends/1_route/expectations/backends/link1_e2e-tests-httproute_http-echo-1_80__.yaml
+    /test/integration/httproute/manifests/backends/1_route/expectations/backends/link1_e2e-tests-httproute_http-echo-2_80__.yaml
+    /test/integration/httproute/manifests/backends/1_route/expectations/backends/link1_e2e-tests-httproute_http-echo-3_80__.yaml
+    /test/integration/httproute/manifests/backends/1_route/expectations/backends/v2/link1_e2e-tests-httproute_http-echo-1_80__.yaml
+    /test/integration/httproute/manifests/backends/1_route/expectations/backends/v2/link1_e2e-tests-httproute_http-echo-3_80__.yaml
+    /test/integration/httproute/manifests/backends/1_route/expectations/conditions.yaml
+    /test/integration/httproute/manifests/backends/1_route/gateway.yaml
+    /test/integration/httproute/manifests/backends/1_route/gatewayclass.yaml
+    /test/integration/httproute/manifests/backends/1_route/http-echo-1.yaml
+    /test/integration/httproute/manifests/backends/1_route/http-echo-2.yaml
+    /test/integration/httproute/manifests/backends/1_route/http-echo-3.yaml
+    /test/integration/httproute/manifests/backends/1_route/route-1-v2.yaml
+    /test/integration/httproute/manifests/backends/1_route/route-1.yaml
+    /test/integration/httproute/manifests/backends/1_route_filter/expectations/backends/link1_e2e-tests-httproute_http-echo-1_80__.yaml
+    /test/integration/httproute/manifests/backends/1_route_filter/expectations/backends/link1_e2e-tests-httproute_http-echo-2_80_e771b6a447417b25dc95464a26a6cc87.yaml
+    /test/integration/httproute/manifests/backends/1_route_filter/expectations/backends/link1_e2e-tests-httproute_http-echo-3_80__.yaml
+    /test/integration/httproute/manifests/backends/1_route_filter/expectations/conditions.yaml
+    /test/integration/httproute/manifests/backends/1_route_filter/gateway.yaml
+    /test/integration/httproute/manifests/backends/1_route_filter/gatewayclass.yaml
+    /test/integration/httproute/manifests/backends/1_route_filter/http-echo-1.yaml
+    /test/integration/httproute/manifests/backends/1_route_filter/http-echo-2.yaml
+    /test/integration/httproute/manifests/backends/1_route_filter/http-echo-3.yaml
+    /test/integration/httproute/manifests/backends/1_route_filter/route-1.yaml
+    /test/integration/httproute/manifests/basic/1_parent_not_allowed/expectations/conditions.yaml
+    /test/integration/httproute/manifests/basic/1_parent_not_allowed/gateway.yaml
+    /test/integration/httproute/manifests/basic/1_parent_not_allowed/gatewayclass.yaml
+    /test/integration/httproute/manifests/basic/1_parent_not_allowed/http-echo.yaml
+    /test/integration/httproute/manifests/basic/1_parent_not_allowed/route.yaml
+    /test/integration/httproute/manifests/basic/ko_resolvedRef/expectations/conditions.yaml
+    /test/integration/httproute/manifests/basic/ko_resolvedRef/gateway.yaml
+    /test/integration/httproute/manifests/basic/ko_resolvedRef/gatewayclass.yaml
+    /test/integration/httproute/manifests/basic/ko_resolvedRef/route.yaml
+    /test/integration/httproute/manifests/basic/no_matching_parent/expectations/conditions.yaml
+    /test/integration/httproute/manifests/basic/no_matching_parent/gateway.yaml
+    /test/integration/httproute/manifests/basic/no_matching_parent/gatewayclass.yaml
+    /test/integration/httproute/manifests/basic/no_matching_parent/http-echo.yaml
+    /test/integration/httproute/manifests/basic/no_matching_parent/route.yaml
+    /test/integration/httproute/manifests/basic/ok/expectations/backends/link1_e2e-tests-httproute_http-echo_80__.yaml
+    /test/integration/httproute/manifests/basic/ok/expectations/conditions.yaml
+    /test/integration/httproute/manifests/basic/ok/gateway.yaml
+    /test/integration/httproute/manifests/basic/ok/gatewayclass.yaml
+    /test/integration/httproute/manifests/basic/ok/http-echo.yaml
+    /test/integration/httproute/manifests/basic/ok/route.yaml
+    /test/integration/httproute/suite_test.go
+    /test/integration/utils/runtime-yaml-tools.go
+    /test/integration/utils/utils.go
+  GATEWAY_EXCLUDED: |
+    example/http-route/hello-world-https-offload/secret-offload.yaml
+    test/integration/gateway-tls/manifests/tls/offload-secret.yaml
+    test/integration/gateway-tls/manifests/tls_multiple/offload-secret.yaml
+    test/integration/gateway-tls/manifests/tls_multiple/offload2-secret.yaml
 jobs:
   check:
     if: ${{ github.event_name == 'pull_request' }}
     name: HAProxy check commit message
+    permissions:
+      contents: read
+      pull-requests: read
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.GATEWAY_FILES }}
+      - name: Verify excluded TLS material
+        run: |
+          while IFS= read -r file; do [ -z "$file" ] || test ! -e "$file"; done <<< "$GATEWAY_EXCLUDED"
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -20,11 +441,20 @@ jobs:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
       - name: commit-policy
         run: task check-commit
+        env:
+          API_TOKEN: ${{ github.token }}
   generate-doc:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.GATEWAY_FILES }}
+      - name: Verify excluded TLS material
+        run: |
+          while IFS= read -r file; do [ -z "$file" ] || test ! -e "$file"; done <<< "$GATEWAY_EXCLUDED"
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -50,6 +480,13 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.GATEWAY_FILES }}
+      - name: Verify excluded TLS material
+        run: |
+          while IFS= read -r file; do [ -z "$file" ] || test ! -e "$file"; done <<< "$GATEWAY_EXCLUDED"
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -76,6 +513,13 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.GATEWAY_FILES }}
+      - name: Verify excluded TLS material
+        run: |
+          while IFS= read -r file; do [ -z "$file" ] || test ! -e "$file"; done <<< "$GATEWAY_EXCLUDED"
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -91,6 +535,13 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.GATEWAY_FILES }}
+      - name: Verify excluded TLS material
+        run: |
+          while IFS= read -r file; do [ -z "$file" ] || test ! -e "$file"; done <<< "$GATEWAY_EXCLUDED"
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -102,20 +553,27 @@ jobs:
           version: 3.x
           repo-token: ${{ secrets.GITHUB_TOKEN }}
       - name: prepare taskfile
-        run: "sed -i 's/internal: true/internal: false/g' taskfile/generate.yml"
+        run: "sed -i '/^  format:/,/^  licenses:/ s/internal: true/internal: false/' taskfile.yml"
       - name: tidy
         run: task format
       - name: reset taskfile
-        run: "sed -i 's/internal: false/internal: true/g' taskfile/generate.yml"
+        run: "sed -i '/^  format:/,/^  licenses:/ s/internal: false/internal: true/' taskfile.yml"
       - name: changes
         run: test -z "$(git diff 2> /dev/null)" || exit "Go code not formatted, issue \`make gofumpt\` and commit the result"
   lint:
     name: golangci-lint
-    needs: ["generate", "tidy"]
+    needs: ["generate-doc", "generate-code", "tidy"]
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.GATEWAY_FILES }}
+      - name: Verify excluded TLS material
+        run: |
+          while IFS= read -r file; do [ -z "$file" ] || test ! -e "$file"; done <<< "$GATEWAY_EXCLUDED"
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -140,6 +598,13 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.GATEWAY_FILES }}
+      - name: Verify excluded TLS material
+        run: |
+          while IFS= read -r file; do [ -z "$file" ] || test ! -e "$file"; done <<< "$GATEWAY_EXCLUDED"
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -150,4 +615,4 @@ jobs:
           go mod tidy
       - name: Build
         run: |
-          go build -v .
+          go build -v ./...
