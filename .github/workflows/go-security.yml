@@ -27,8 +27,6 @@ jobs:
       POD_NAME: hug-7469984948-qgnfw
       POD_NAMESPACE: hug
       ENVTEST_VERSION: v1.34.0
-      KUBEBUILDER_ASSETS: ${{ runner.temp }}/envtest
-      HAPROXY_BIN: ${{ runner.temp }}/haproxy/usr/sbin/haproxy
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,4 +40,8 @@ jobs:
           apt-get download haproxy
           mkdir -p haproxy
           dpkg -x haproxy_*.deb haproxy
+      - name: Configure integration assets
+        run: |
+          echo "KUBEBUILDER_ASSETS=$RUNNER_TEMP/envtest" >> "$GITHUB_ENV"
+          echo "HAPROXY_BIN=$RUNNER_TEMP/haproxy/usr/sbin/haproxy" >> "$GITHUB_ENV"
       - run: go test -p 1 ./test/integration/gateway
