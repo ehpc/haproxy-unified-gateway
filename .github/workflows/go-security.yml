@@ -20,3 +20,26 @@ jobs:
       - run: go build ./...
       - run: go run golang.org/x/vuln/cmd/govulncheck@latest -scan=module
         working-directory: cmd/controller
+  integration:
+    runs-on: ubuntu-24.04
+    env:
+      POD_IP: "1.2.3.4"
+      POD_NAME: hug-7469984948-qgnfw
+      POD_NAMESPACE: hug
+      ENVTEST_VERSION: v1.34.0
+      KUBEBUILDER_ASSETS: ${{ runner.temp }}/envtest
+      HAPROXY_BIN: ${{ runner.temp }}/haproxy/usr/sbin/haproxy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Prepare HAProxy test binary
+        run: |
+          cd "$RUNNER_TEMP"
+          apt-get download haproxy
+          mkdir -p haproxy
+          dpkg -x haproxy_*.deb haproxy
+      - run: go test -p 1 ./test/integration/gateway
