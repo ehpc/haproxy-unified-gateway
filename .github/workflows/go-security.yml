@@ -5,6 +5,10 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      POD_IP: "1.2.3.4"
+      POD_NAME: hug-7469984948-qgnfw
+      POD_NAMESPACE: hug
     steps:
       - uses: actions/checkout@v4
         with:
