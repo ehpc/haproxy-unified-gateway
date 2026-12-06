@@ -6,6 +6,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
+      GOTOOLCHAIN: local
       POD_IP: "1.2.3.4"
       POD_NAME: hug-7469984948-qgnfw
       POD_NAMESPACE: hug
@@ -16,13 +17,18 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+      - run: go version
       - run: go test ./k8s/...
       - run: go build ./...
-      - run: go run golang.org/x/vuln/cmd/govulncheck@latest -scan=module
+      - run: go build -o "$RUNNER_TEMP/echo-http" .
+        working-directory: ci/http-echo
+      - run: go install golang.org/x/vuln/cmd/govulncheck@latest
+      - run: '"$(go env GOPATH)/bin/govulncheck" -scan=module'
         working-directory: cmd/controller
   integration:
     runs-on: ubuntu-24.04
     env:
+      GOTOOLCHAIN: local
       POD_IP: "1.2.3.4"
       POD_NAME: hug-7469984948-qgnfw
       POD_NAMESPACE: hug

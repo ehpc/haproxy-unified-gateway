@@ -13,6 +13,7 @@
 # limitations under the License.
 
 FROM golang:1.26.11-alpine AS builder
+ENV GOTOOLCHAIN=local
 
 RUN apk --no-cache add git openssh
 
