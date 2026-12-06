@@ -25,6 +25,23 @@ jobs:
       - run: go install golang.org/x/vuln/cmd/govulncheck@latest
       - run: '"$(go env GOPATH)/bin/govulncheck" -scan=module'
         working-directory: cmd/controller
+  gitlab-bootstrap:
+    runs-on: ubuntu-latest
+    env:
+      GOTOOLCHAIN: go1.26.11
+      POD_IP: "1.2.3.4"
+      POD_NAME: hug-7469984948-qgnfw
+      POD_NAMESPACE: hug
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+      - run: test "$(go env GOVERSION)" = go1.26.11
+      - run: go test ./k8s/...
+      - run: go build ./...
   integration:
     runs-on: ubuntu-24.04
     env:
