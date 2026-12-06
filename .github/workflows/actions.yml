@@ -439,6 +439,8 @@ jobs:
         with:
           version: 3.x
           repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install spelling checker
+        run: sudo apt-get update && sudo apt-get install -y aspell aspell-en
       - name: commit-policy
         run: task check-commit
         env:
