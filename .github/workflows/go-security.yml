@@ -40,7 +40,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends liblua5.4-dev libpcre2-dev libssl-dev zlib1g-dev
           mkdir -p "$RUNNER_TEMP/haproxy-src" "$RUNNER_TEMP/haproxy/usr/sbin"
           curl -fsSL https://github.com/haproxy/haproxy/archive/e134140d282c006417945d78e7964cc8fa14586a.tar.gz | tar -xz --strip-components=1 -C "$RUNNER_TEMP/haproxy-src"
-          make -C "$RUNNER_TEMP/haproxy-src" -j2 TARGET=linux-glibc USE_OPENSSL=1 USE_PCRE2=1 USE_LUA=1 LUA_INC=/usr/include/lua5.4 LUA_LIB=/usr/lib/x86_64-linux-gnu
+          make -C "$RUNNER_TEMP/haproxy-src" -j2 TARGET=linux-glibc USE_OPENSSL=1 USE_PCRE2=1 USE_LUA=1 USE_PROMEX=1 LUA_INC=/usr/include/lua5.4 LUA_LIB=/usr/lib/x86_64-linux-gnu
           cp "$RUNNER_TEMP/haproxy-src/haproxy" "$RUNNER_TEMP/haproxy/usr/sbin/haproxy"
       - name: Configure integration assets
         run: |
